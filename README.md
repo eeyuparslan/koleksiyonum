@@ -3,6 +3,7 @@
 Film, dizi ve kitaplarını tek yerde toplayıp durumunu, puanını ve notlarını takip edebildiğin kişisel koleksiyon uygulaması.
 
 **Canlı demo:** [https://koleksiyonum-eyup.netlify.app](https://koleksiyonum-eyup.netlify.app)
+
 ![Ekran görüntüsü](docs/screenshot.png)
 
 
