@@ -4,7 +4,7 @@ Film, dizi ve kitaplarını tek yerde toplayıp durumunu, puanını ve notların
 
 **Canlı demo:** [https://koleksiyonum-eyup.netlify.app](https://koleksiyonum-eyup.netlify.app)
 
-![Ekran görüntüsü](docs/screenshot.png)
+![Ekran görüntüsü](docs/screenshot2.png)
 
 
 ## Özellikler
