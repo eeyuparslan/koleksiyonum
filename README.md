@@ -2,7 +2,8 @@
 
 Film, dizi ve kitaplarını tek yerde toplayıp durumunu, puanını ve notlarını takip edebildiğin kişisel koleksiyon uygulaması.
 
-**Canlı demo:** koleksiyonum-eyup.netlify.app
+**Canlı demo:** [https://koleksiyonum-eyup.netlify.app](https://koleksiyonum-eyup.netlify.app)
+![Ekran görüntüsü](docs/screenshot.png)
 
 
 ## Özellikler
@@ -26,7 +27,7 @@ Film, dizi ve kitaplarını tek yerde toplayıp durumunu, puanını ve notların
 ## Kurulum
 
 ```bash
-git clone https://github.com/KULLANICI_ADIN/koleksiyonum.git
+git clone https://github.com/eeyuparslan/koleksiyonum.git
 cd koleksiyonum
 npm install
 npm run dev
