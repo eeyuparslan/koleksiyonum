@@ -1,0 +1,13 @@
+function App() {
+  return (
+    <div className="container py-4">
+      <h1 className="text-primary">Koleksiyonum</h1>
+      <p className="text-muted">Film, dizi ve kitap koleksiyonum</p>
+      <button className="btn btn-success">
+        <i className="bi bi-plus-lg"></i> Test düğmesi
+      </button>
+    </div>
+  )
+}
+
+export default App
