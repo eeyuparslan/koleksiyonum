@@ -6,7 +6,6 @@ Film, dizi ve kitaplarını tek yerde toplayıp durumunu, puanını ve notların
 
 ![Ekran görüntüsü](docs/screenshot2.png)
 
-
 ## Özellikler
 
 - Kayıt ekleme, düzenleme, silme (tek form ile)
@@ -23,7 +22,9 @@ Film, dizi ve kitaplarını tek yerde toplayıp durumunu, puanını ve notların
 - React 19 + Vite
 - Bootstrap 5 ve Bootstrap Icons
 - LocalStorage
+- Git / GitHub (sürüm kontrolü)
 - Netlify (yayın)
+- Yapay zeka asistanı: Claude
 
 ## Kurulum
 
@@ -49,14 +50,21 @@ src/
 
 ## Yapay Zeka Nasıl Kullanıldı?
 
-Geliştirme sürecinde yapay zeka asistanı olarak **Claude** kullanıldı.
+Geliştirme sürecinde yapay zeka asistanı olarak **Claude** kullanıldı. Süreç boyunca adım adım, küçük parçalar halinde ilerlendi; üretilen her kod tarayıcıda test edildi.
 
-1. **Fikir ve teknoloji seçimi:** Web için uygun proje fikirleri tartışıldı, film/dizi/kitap koleksiyonu seçildi. Yeni başlayan biri için React + Vite ve Bootstrap 5 önerildi.
+1. **Fikir ve teknoloji seçimi:** Web için uygun proje fikirleri tartışıldı. Kelime defteri mobilde daha mantıklı bulunduğu için film/dizi/kitap koleksiyonu seçildi. Yeni başlayan biri olarak React + Vite ve Bootstrap 5 önerildi.
 2. **Planlama:** Ekranlar, veri modeli (id, başlık, tür, durum, puan, yazar, yıl, kapak, not) ve zorunlu/isteğe bağlı özellik listesi birlikte hazırlandı. Film, dizi ve kitap tek koleksiyonda "tür" alanıyla tutulacak şekilde tasarlandı.
-3. **Kod üretimi:** Klasör yapısı, `useLocalStorage` özel hook'u, bileşenler (Header, StarRating, ItemCard, ItemGrid, ItemFormModal, StatsCards, FilterBar) ve App durum yönetimi yapay zeka ile yazıldı. Her adım tarayıcıda test edilerek ilerlendi.
-4. **Filtreleme ve sıralama:** `useMemo` ile türetilmiş veri mantığı ve Türkçe karakterlere uygun `localeCompare('tr')` sıralaması yapay zeka önerisiyle eklendi.
-5. **Yedekleme:** `Blob` ile JSON indirme, `FileReader` ile dosya okuma ve yüklenen verinin doğrulanması yapay zeka desteğiyle yazıldı.
-6. **Hata ayıklama:** Beyaz ekran sorunu yaşandı. Bileşenler tek tek eklenerek, ardından her bileşen dosyasının ilk satırını listeleyen bir PowerShell komutunun çıktısı yapay zekaya gösterilerek sorun bulundu: `ItemCard.jsx` dosyasına yanlışlıkla başka dosyanın kodu yapıştırılmıştı. Ayrıca terminalin yanlış klasörde açılması ve Vite'ın "Failed to resolve import" hatası hata mesajları paylaşılarak çözüldü.
-7. **Dokümantasyon:** Bu README taslağı yapay zeka ile hazırlandı, proje bilgilerine göre düzenlendi.
+3. **Kurulum:** Vite projesi, Bootstrap kurulumu ve klasör yapısı (components, hooks, utils) yapay zekanın adım adım yönlendirmesiyle oluşturuldu.
+4. **Kod üretimi:** `useLocalStorage` özel hook'u, bileşenler (Header, StarRating, ItemCard, ItemGrid, ItemFormModal, StatsCards, FilterBar) ve App durum yönetimi yapay zeka ile yazıldı.
+5. **Filtreleme ve sıralama:** `useMemo` ile türetilmiş veri mantığı ve Türkçe karakterlere uygun `localeCompare('tr')` sıralaması yapay zeka önerisiyle eklendi.
+6. **Yedekleme:** `Blob` ile JSON indirme, `FileReader` ile dosya okuma ve yüklenen verinin doğrulanması yapay zeka desteğiyle yazıldı.
+7. **Hata ayıklama:**
+   - **Beyaz ekran:** Bileşenler tek tek eklenerek sorun izole edildi. Her bileşen dosyasının ilk satırını listeleyen bir PowerShell komutunun çıktısı yapay zekaya gösterilince `ItemCard.jsx` içine yanlışlıkla başka dosyanın kodu yapıştırıldığı bulundu.
+   - **Vite "Failed to resolve import" hatası:** Hata mesajındaki dosya yolu ve kod satırları paylaşılarak `FilterBar.jsx` içine yanlış kod yapıştırıldığı anlaşıldı.
+   - **Terminal yanlış klasörde:** Hata mesajındaki yoldan fark edildi, `cd` ile çözüldü.
+   - **Ekran görüntüsü 404:** Windows'un verdiği Türkçe dosya adları `screenshot.png` olarak değiştirilip GitHub'a gönderildi.
+   - **Git push reddedildi (fetch first):** Uzak depodaki değişiklikler `git pull` ile birleştirilip tekrar gönderildi.
+8. **GitHub ve yayın:** Git komutları, public depo oluşturma, Git Credential Manager ile yetkilendirme ve Netlify'a yayına alma adımları yapay zekanın yönlendirmesiyle yapıldı. Netlify'da "e-posta zaten kullanımda" uyarısı mevcut hesaba girilerek aşıldı, sitenin "Private" görünmesi fark edilip herkese açık hale getirildi.
+9. **Dokümantasyon:** Bu README taslağı yapay zeka ile hazırlandı, proje bilgilerine göre düzenlendi.
 
-**Öğrenilen:** Yapay zekanın ürettiği kod her zaman test edilmeli, hata çıktığında mesajın tamamını paylaşmak çözümü hızlandırıyor.
+**Öğrenilen:** Yapay zekanın ürettiği kod her zaman test edilmeli. Hata çıktığında mesajın tamamını paylaşmak çözümü hızlandırıyor. Kod kopyalarken doğru dosyaya yapıştırıldığını kontrol etmek önemli.
